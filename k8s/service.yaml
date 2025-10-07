@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-aws-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: go-aws-app
+  ports:
+    - port: 80
+      targetPort: 8080

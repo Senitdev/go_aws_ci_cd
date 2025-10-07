@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-aws-app
+  labels:
+    app: go-aws-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: go-aws-app
+  template:
+    metadata:
+      labels:
+        app: go-aws-app
+    spec:
+      containers:
+        - name: go-aws-app
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/helloworld:latest
+          ports:
+            - containerPort: 8080
